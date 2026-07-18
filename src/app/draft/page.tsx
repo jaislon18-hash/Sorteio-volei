@@ -5,9 +5,9 @@ import { Player } from "@prisma/client";
 import { performDraft, DraftResult } from "@/utils/draft";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Modal";
-import { ArrowLeft, Copy, Download, Printer, RefreshCw, Trophy } from "lucide-react";
+import { ArrowLeft, Copy, RefreshCw, Trophy } from "lucide-react";
 import Link from "next/link";
-import { copyToClipboard, exportToPDF, printDraft } from "@/utils/export";
+import { copyToClipboard } from "@/utils/export";
 
 export default function DraftPage() {
   const [players, setPlayers] = useState<Player[]>([]);
@@ -99,8 +99,6 @@ export default function DraftPage() {
           <div className="space-y-6">
             <div className="flex gap-2 justify-end print:hidden">
               <Button variant="outline" size="sm" onClick={() => copyToClipboard(result)}><Copy size={14} className="mr-2"/> Copiar</Button>
-              <Button variant="outline" size="sm" onClick={() => exportToPDF("draft-result")}><Download size={14} className="mr-2"/> PDF</Button>
-              <Button variant="outline" size="sm" onClick={printDraft}><Printer size={14} className="mr-2"/> Imprimir</Button>
             </div>
 
             <div id="draft-result" className="space-y-8 bg-white dark:bg-slate-900 p-8 rounded-xl shadow-sm print:shadow-none">
