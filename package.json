@@ -10,7 +10,7 @@
     "postinstall": "prisma generate"
   },
   "dependencies": {
-    "@prisma/client": "^7.8.0",
+    "@prisma/client": "^5.21.0",
     "clsx": "^2.1.1",
     "date-fns": "^4.4.0",
     "html2canvas": "^1.4.1",
@@ -28,7 +28,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.10",
-    "prisma": "^7.8.0",
+    "prisma": "^5.21.0",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
