@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Player {
+  id        String   @id @default(uuid())
+  name      String
+  category  String   // "Avançado", "Intermediário", "Iniciante"
+  status    String   @default("Ativo") // "Ativo", "Inativo"
+  createdAt DateTime @default(now())
+
+  teams     Team[]
+  reserveIn Draft[]  @relation("DraftReserves")
+}
+
+model Draft {
+  id        String   @id @default(uuid())
+  date      DateTime @default(now())
+  eventName String?
+  teams     Team[]
+  reserves  Player[] @relation("DraftReserves")
+}
+
+model Team {
+  id      String   @id @default(uuid())
+  name    String
+  draftId String
+  draft   Draft    @relation(fields: [draftId], references: [id], onDelete: Cascade)
+  players Player[]
+}
