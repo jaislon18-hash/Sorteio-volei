@@ -102,8 +102,11 @@ export default function DraftPage() {
             )}
             {result && (
               <>
+                <Button onClick={handleDraft} className="bg-blue-600 hover:bg-blue-700 text-white gap-2 shadow-sm">
+                  <RefreshCw size={16} /> Sortear Novamente
+                </Button>
                 <Button onClick={() => setResult(null)} variant="outline" className="gap-2">
-                  <RefreshCw size={16} /> Nova Seleção
+                  <Users size={16} /> Nova Seleção
                 </Button>
                 <Button onClick={handleSaveDraft} disabled={saving || saved} className="bg-gradient-to-r from-green-500 to-emerald-600 text-white gap-2">
                   {saved ? "Sorteio Salvo!" : "Salvar Sorteio"}
